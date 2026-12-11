@@ -1,78 +1,135 @@
 const express = require('express');
-const { default: makeWASocket, useMultiFileAuthState, delay } = require('@whiskeysockets/baileys');
-const pino = require('pino');
+const fs = require('fs');
 const path = require('path');
+const pino = require('pino');
+const {
+  default: makeWASocket,
+  useMultiFileAuthState,
+  fetchLatestBaileysVersion,
+  Browsers,
+  DisconnectReason
+} = require('@whiskeysockets/baileys');
 
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-let sock;
-let isRunning = false;
-let loopInterval;
+const AUTH_DIR = path.join(__dirname, 'auth_info');
+let sock = null;
+let isConnected = false;
+let loopTimer = null;
 
-async function startWhatsApp(phoneNumber, res) {
-    const { state, saveCreds } = await useMultiFileAuthState('./auth_info');
-    sock = makeWASocket({
-        auth: state,
-        logger: pino({ level: 'silent' }),
-        printQRInTerminal: false
-    });
+async function startSocket(phoneForPairing = null) {
+  const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+  const { version } = await fetchLatestBaileysVersion();
 
-    sock.ev.on('creds.update', saveCreds);
+  sock = makeWASocket({
+    version,
+    logger: pino({ level: 'silent' }),
+    printQRInTerminal: false,
+    browser: Browsers.ubuntu('Chrome'),
+    auth: state,
+    syncFullHistory: false
+  });
 
-    if (!sock.authState.creds.registered && phoneNumber) {
-        await delay(2000);
-        try {
-            const code = await sock.requestPairingCode(phoneNumber.replace(/[^0-9]/g, ''));
-            if (res && !res.headersSent) {
-                return res.json({ success: true, pairingCode: code });
-            }
-        } catch (err) {
-            if (res && !res.headersSent) {
-                return res.json({ success: false, error: 'Pairing code nahi ban paya. Number check karein.' });
-            }
-        }
+  sock.ev.on('creds.update', saveCreds);
+
+  sock.ev.on('connection.update', async (update) => {
+    const { connection, lastDisconnect } = update;
+    if (connection === 'open') {
+      isConnected = true;
+      console.log('WhatsApp Connected Successfully!');
+    } else if (connection === 'close') {
+      isConnected = false;
+      const statusCode = lastDisconnect?.error?.output?.statusCode;
+      console.log('Connection closed, code:', statusCode);
+      if (statusCode !== DisconnectReason.loggedOut) {
+        setTimeout(() => startSocket(), 3000);
+      }
     }
+  });
+
+  if (phoneForPairing && !state.creds.registered) {
+    const cleanPhone = phoneForPairing.replace(/[^0-9]/g, '');
+    await new Promise((r) => setTimeout(r, 2500));
+    const code = await sock.requestPairingCode(cleanPhone);
+    return code;
+  }
+  return null;
 }
 
-app.get('/ping', (req, res) => {
-    res.send('Alive!');
-});
-
 app.post('/connect', async (req, res) => {
+  try {
     const { phone } = req.body;
     if (!phone) return res.json({ success: false, error: 'Phone number daalein' });
-    await startWhatsApp(phone, res);
+
+    if (fs.existsSync(AUTH_DIR)) {
+      fs.rmSync(AUTH_DIR, { recursive: true, force: true });
+    }
+    isConnected = false;
+
+    const pairingCode = await startSocket(phone);
+    res.json({ success: true, pairingCode });
+  } catch (err) {
+    console.error('Pairing error:', err);
+    res.json({ success: false, error: err.message });
+  }
 });
 
-app.post('/start', (req, res) => {
-    const { targetJid, message, delaySec } = req.body;
-    if (!sock) return res.json({ success: false, error: 'Pehle WhatsApp connect karein' });
-    if (!targetJid || !message) return res.json({ success: false, error: 'Target aur message dono bharein' });
-    if (isRunning) return res.json({ success: false, error: 'Process pehle se chal raha hai' });
+app.get('/groups', async (req, res) => {
+  try {
+    if (!sock || !isConnected) {
+      return res.json({ success: false, error: 'Pehle WhatsApp connect karein' });
+    }
+    const groups = await sock.groupFetchAllParticipating();
+    const list = Object.values(groups).map((g) => ({
+      name: g.subject,
+      jid: g.id
+    }));
+    res.json({ success: true, groups: list });
+  } catch (err) {
+    res.json({ success: false, error: err.message });
+  }
+});
 
-    isRunning = true;
-    const seconds = parseInt(delaySec) || 180;
-    const waitTime = Math.max(seconds * 1000, 10000);
+app.post('/start', async (req, res) => {
+  const { targetJid, message, delaySec } = req.body;
+  if (!sock || !isConnected) {
+    return res.json({ error: 'WhatsApp abhi connected nahi hai!' });
+  }
+  if (!targetJid || !message) {
+    return res.json({ error: 'Target JID aur Message dono bharein!' });
+  }
 
-    loopInterval = setInterval(async () => {
-        if (!isRunning) return;
-        try {
-            await sock.sendMessage(targetJid, { text: message });
-        } catch (e) {
-            console.log('Message error:', e.message);
-        }
-    }, waitTime);
+  if (loopTimer) clearInterval(loopTimer);
+  const delayMs = Math.max(10, Number(delaySec) || 180) * 1000;
 
-    res.json({ success: true, status: `Process Started (${seconds}s gap)` });
+  const sendMsg = async () => {
+    try {
+      await sock.sendMessage(targetJid.trim(), { text: message });
+      console.log('Message sent to:', targetJid);
+    } catch (e) {
+      console.error('Send error:', e.message);
+    }
+  };
+
+  await sendMsg();
+  loopTimer = setInterval(sendMsg, delayMs);
+  res.json({ status: `Process shuru ho gaya! Har ${delayMs / 1000}s mein message jayega.` });
 });
 
 app.post('/stop', (req, res) => {
-    isRunning = false;
-    clearInterval(loopInterval);
-    res.json({ success: true, status: 'Process Stopped' });
+  if (loopTimer) {
+    clearInterval(loopTimer);
+    loopTimer = null;
+  }
+  res.json({ status: 'Process rok diya gaya.' });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const PORT = process.env.PORT || 10000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  if (fs.existsSync(AUTH_DIR)) {
+    startSocket().catch(console.error);
+  }
+});

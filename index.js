@@ -44,7 +44,7 @@ async function startSocket(phoneForPairing = null) {
       isConnected = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       console.log('Connection closed, code:', statusCode);
-      if (statusCode !== DisconnectReason.loggedOut && statusCode !== 405) {
+      if (statusCode !== DisconnectReason.loggedOut && statusCode !== 405 && statusCode !== 400) {
         setTimeout(() => startSocket(), 4000);
       }
     }
@@ -52,7 +52,10 @@ async function startSocket(phoneForPairing = null) {
 
   if (phoneForPairing && !state.creds.registered) {
     const cleanPhone = phoneForPairing.replace(/[^0-9]/g, '');
-    await new Promise((r) => setTimeout(r, 3000));
+    if (cleanPhone.length < 10) {
+      throw new Error('Sahi country code ke saath number daalein');
+    }
+    await new Promise((r) => setTimeout(r, 3500));
     const code = await sock.requestPairingCode(cleanPhone);
     return code;
   }
@@ -73,7 +76,7 @@ app.post('/connect', async (req, res) => {
     res.json({ success: true, pairingCode });
   } catch (err) {
     console.error('Pairing error:', err);
-    res.json({ success: false, error: err.message });
+    res.json({ success: false, error: err?.message || 'Bad Request' });
   }
 });
 

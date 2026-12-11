@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WP Panel</title>
+  <title>KHNA DANI AAYA THA</title>
   <style>
     body {
-      background: #0d0d0f;
-      color: #f1f1f1;
+      background: linear-gradient(rgba(6, 13, 31, 0.68), rgba(4, 10, 24, 0.78)), url('/dp.jpg') center/cover no-repeat fixed;
+      color: #e6f0ff;
       font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
@@ -17,25 +17,30 @@
       padding: 16px;
     }
     .card {
-      background: #16161a;
-      border: 1px solid #2a2a32;
+      background: rgba(10, 25, 54, 0.80);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 16px;
       padding: 24px;
       width: 100%;
       max-width: 400px;
+      box-shadow: 0 12px 32px rgba(2, 10, 28, 0.75);
     }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
+      gap: 10px;
     }
     .badge {
       font-size: 11px;
-      background: #23232b;
+      background: rgba(15, 41, 88, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.45);
       padding: 5px 10px;
       border-radius: 20px;
-      color: #aaa;
+      color: #93c5fd;
+      white-space: nowrap;
     }
     .btn-row {
       display: flex;
@@ -51,25 +56,25 @@
       cursor: pointer;
       font-size: 14px;
     }
-    .btn-start { background: #e5e5e5; color: #111; }
-    .btn-stop { background: #26262e; color: #fff; border: 1px solid #3a3a45; }
-    .btn-connect { background: #2b2b35; color: #fff; margin-top: 8px; }
+    .btn-start { background: #1d4ed8; color: #ffffff; }
+    .btn-stop { background: #0d1e3d; color: #cbd5e1; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .btn-connect { background: #173a7a; color: #ffffff; margin-top: 8px; }
     .flow-box {
-      background: #111115;
-      border: 1px solid #26262e;
+      background: rgba(7, 18, 40, 0.82);
+      border: 1px solid rgba(59, 130, 246, 0.3);
       border-radius: 12px;
       padding: 14px;
       font-size: 13px;
-      color: #bbb;
+      color: #bfd7ff;
       margin-bottom: 16px;
       line-height: 1.6;
     }
     input, textarea {
       width: 100%;
       box-sizing: border-box;
-      background: #111115;
-      border: 1px solid #2c2c35;
-      color: #fff;
+      background: rgba(7, 18, 40, 0.88);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #f0f6ff;
       padding: 12px;
       border-radius: 10px;
       margin-top: 6px;
@@ -79,11 +84,12 @@
     .status-box {
       margin-top: 12px;
       padding: 10px;
-      background: #1f1f27;
+      background: rgba(15, 44, 96, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.45);
       border-radius: 8px;
       text-align: center;
       font-size: 14px;
-      color: #4ade80;
+      color: #dbeafe;
       display: none;
     }
   </style>
@@ -91,8 +97,8 @@
 <body>
   <div class="card">
     <div class="header">
-      <h3 style="margin:0;">MY WP PANEL</h3>
-      <span class="badge">CLOUD PANEL</span>
+      <h3 style="margin:0;">KHNA DANI AAYA THA</h3>
+      <span class="badge">NAVY BLUE</span>
     </div>
 
     <div class="btn-row">
@@ -104,25 +110,25 @@
       <strong>Quick Flow</strong><br>
       1. Country code ke saath phone number daalein<br>
       2. Pairing code lekar WhatsApp Linked Devices mein daalein<br>
-      3. Target JID aur message likhein (default 180s = 3 min)<br>
+      3. Target JID aur message likhein<br>
       4. Start Process dabayein
     </div>
 
-    <label style="font-size:13px; color:#ccc;">Phone Number (with country code):</label>
+    <label style="font-size:13px; color:#bfdbfe;">Phone Number (with country code):</label>
     <input type="text" id="phone" placeholder="e.g., 919876543210" />
     <button class="btn-connect" onclick="connectWA()">Connect WhatsApp</button>
 
     <div id="status" class="status-box"></div>
 
-    <hr style="border-color:#26262e; margin:18px 0;">
+    <hr style="border-color:rgba(59, 130, 246, 0.3); margin:18px 0;">
 
-    <label style="font-size:13px; color:#ccc;">Target Chat / Group JID:</label>
+    <label style="font-size:13px; color:#bfdbfe;">Target Chat / Group JID:</label>
     <input type="text" id="targetJid" placeholder="e.g., 919876543210@s.whatsapp.net" />
 
-    <label style="font-size:13px; color:#ccc;">Message:</label>
+    <label style="font-size:13px; color:#bfdbfe;">Message:</label>
     <textarea id="message" rows="2" placeholder="Yahan message likhein..."></textarea>
 
-    <label style="font-size:13px; color:#ccc;">Delay (Seconds) — 3 min = 180:</label>
+    <label style="font-size:13px; color:#bfdbfe;">Delay (Seconds) — 3 min = 180:</label>
     <input type="number" id="delaySec" value="180" min="10" />
   </div>
 

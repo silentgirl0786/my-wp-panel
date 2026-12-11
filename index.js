@@ -27,7 +27,8 @@ async function startSocket(phoneForPairing = null) {
     version,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    browser: Browsers.ubuntu('Chrome'),
+    browser: Browsers.macOS('Desktop'),
+    markOnlineOnConnect: false,
     auth: state,
     syncFullHistory: false
   });
@@ -43,15 +44,15 @@ async function startSocket(phoneForPairing = null) {
       isConnected = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       console.log('Connection closed, code:', statusCode);
-      if (statusCode !== DisconnectReason.loggedOut) {
-        setTimeout(() => startSocket(), 3000);
+      if (statusCode !== DisconnectReason.loggedOut && statusCode !== 405) {
+        setTimeout(() => startSocket(), 4000);
       }
     }
   });
 
   if (phoneForPairing && !state.creds.registered) {
     const cleanPhone = phoneForPairing.replace(/[^0-9]/g, '');
-    await new Promise((r) => setTimeout(r, 2500));
+    await new Promise((r) => setTimeout(r, 3000));
     const code = await sock.requestPairingCode(cleanPhone);
     return code;
   }

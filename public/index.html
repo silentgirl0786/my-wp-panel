@@ -226,10 +226,33 @@
             border: 1px solid #1e3a8a;
             border-radius: 10px;
             padding: 12px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-size: 13px;
             color: #bfdbfe;
-            line-height: 1.6;
+            line-height: 1.7;
+        }
+
+        .admin-number {
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .wa-link-btn {
+            display: block;
+            text-align: center;
+            background: #1d4ed8;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #3b82f6;
+        }
+
+        .wa-link-btn:hover {
+            background: #2563eb;
         }
     </style>
 </head>
@@ -288,27 +311,25 @@
 
         <div class="admin-info">
             <strong>Panel:</strong> Khna dani aaya tha<br>
-            <strong>Status:</strong> Navy Blue Server Online
+            <strong>Admin Number:</strong> <span class="admin-number">+92 341 8220432</span>
         </div>
 
-        <label>Your Name:</label>
-        <input type="text" id="adminSenderName" placeholder="Apna naam likhein">
-
-        <label>Message to Admin:</label>
-        <input type="text" id="adminMessageInput" placeholder="Admin ko message likhein...">
-
-        <button class="btn-start" style="width:100%;" onclick="sendAdminNote()">Send to Admin</button>
-        <div class="status-box" id="adminStatus" style="margin-top:12px; margin-bottom:0;"></div>
+        <a
+            class="wa-link-btn"
+            href="https://wa.me/923418220432?text=Hello%20Admin%2C%20mujhe%20madad%20chahiye"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            💬 WhatsApp Par Message Bhejein
+        </a>
     </div>
 </div>
 
 <script>
     const statusMsg = document.getElementById('statusMsg');
     const adminModal = document.getElementById('adminModal');
-    const adminStatus = document.getElementById('adminStatus');
 
     function openAdminPanel() {
-        adminStatus.innerText = '';
         adminModal.classList.add('active');
     }
 
@@ -320,17 +341,6 @@
         if (event.target === adminModal) {
             closeAdminPanel();
         }
-    }
-
-    function sendAdminNote() {
-        const name = document.getElementById('adminSenderName').value.trim();
-        const msg = document.getElementById('adminMessageInput').value.trim();
-        if (!msg) {
-            adminStatus.innerText = 'Pehle message likhein!';
-            return;
-        }
-        adminStatus.innerText = `Note ready for admin (${name || 'User'}): "${msg}"`;
-        document.getElementById('adminMessageInput').value = '';
     }
 
     async function connectWhatsApp() {

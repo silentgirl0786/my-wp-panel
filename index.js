@@ -6,7 +6,6 @@ const {
   default: makeWASocket,
   useMultiFileAuthState,
   fetchLatestBaileysVersion,
-  Browsers,
   DisconnectReason
 } = require('@whiskeysockets/baileys');
 
@@ -23,8 +22,8 @@ function waitForSocketReady(socket) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       cleanup();
-      reject(new Error('Socket ready hone mein zyada waqt laga'));
-    }, 12000);
+      reject(new Error('Socket ready hone mein zyada waqt laga (timeout)'));
+    }, 25000);
 
     function onUpdate(update) {
       if (update.qr || update.connection === 'connecting' || update.connection === 'open') {
@@ -54,8 +53,9 @@ async function startSocket(phoneForPairing = null) {
     version,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    browser: Browsers.macOS('Desktop'),
+    browser: ['Ubuntu', 'Chrome', '20.0.04'],
     markOnlineOnConnect: false,
+    connectTimeoutMs: 60000,
     auth: state,
     syncFullHistory: false
   });
@@ -71,7 +71,12 @@ async function startSocket(phoneForPairing = null) {
       isConnected = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       console.log('Connection closed, code:', statusCode);
-      if (statusCode !== DisconnectReason.loggedOut && statusCode !== 405 && statusCode !== 400) {
+      if (
+        statusCode !== DisconnectReason.loggedOut &&
+        statusCode !== 405 &&
+        statusCode !== 400 &&
+        statusCode !== 408
+      ) {
         setTimeout(() => startSocket(), 4000);
       }
     }

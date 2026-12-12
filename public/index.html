@@ -1,178 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHNA DANI AAYA THA</title>
-  <style>
-    body {
-      background: linear-gradient(rgba(6, 13, 31, 0.68), rgba(4, 10, 24, 0.78)), url('/IMG_20261211_201645.jpg') center/cover no-repeat fixed;
-      color: #e6f0ff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-    }
-    .card {
-      background: rgba(10, 25, 54, 0.80);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 12px 32px rgba(2, 10, 28, 0.75);
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-    .badge {
-      font-size: 11px;
-      background: rgba(15, 41, 88, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      padding: 5px 10px;
-      border-radius: 20px;
-      color: #93c5fd;
-      white-space: nowrap;
-    }
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .btn-start { background: #1d4ed8; color: #ffffff; }
-    .btn-stop { background: #0d1e3d; color: #cbd5e1; border: 1px solid rgba(96, 165, 250, 0.35); }
-    .btn-connect { background: #173a7a; color: #ffffff; margin-top: 8px; }
-    .flow-box {
-      background: rgba(7, 18, 40, 0.82);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13px;
-      color: #bfd7ff;
-      margin-bottom: 16px;
-      line-height: 1.6;
-    }
-    input, textarea {
-      width: 100%;
-      box-sizing: border-box;
-      background: rgba(7, 18, 40, 0.88);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #f0f6ff;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-    .status-box {
-      margin-top: 12px;
-      padding: 10px;
-      background: rgba(15, 44, 96, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      border-radius: 8px;
-      text-align: center;
-      font-size: 14px;
-      color: #dbeafe;
-      display: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khna dani aaya tha — Navy Blue Edition</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: #040d21;
+            background-image:
+                linear-gradient(rgba(4, 13, 33, 0.78), rgba(6, 20, 52, 0.86)),
+                url('/bg-dp.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f0f6ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(9, 24, 58, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid #1e3a8a;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 24px;
+            box-shadow: 0 12px 35px rgba(2, 8, 23, 0.85);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .badge {
+            background: #0f295c;
+            border: 1px solid #2563eb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #93c5fd;
+            white-space: nowrap;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-start {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #3b82f6;
+        }
+
+        .btn-start:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-stop {
+            background: #0c1f47;
+            color: #dbeafe;
+            border: 1px solid #1e40af;
+        }
+
+        .btn-stop:hover {
+            background: #132d63;
+        }
+
+        .flow-box {
+            background: rgba(11, 29, 68, 0.9);
+            border: 1px solid #1e3a8a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #bfdbfe;
+            line-height: 1.6;
+        }
+
+        .flow-box h3 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #93c5fd;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0a1b3f;
+            border: 1px solid #1e3a8a;
+            border-radius: 10px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #3b82f6;
+        }
+
+        .btn-connect {
+            width: 100%;
+            background: #0f295c;
+            color: #e0f2fe;
+            border: 1px solid #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .btn-connect:hover {
+            background: #173a7a;
+        }
+
+        .status-box {
+            text-align: center;
+            font-size: 13px;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+
+        .footer {
+            border-top: 1px solid #1e3a8a;
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .footer span {
+            font-size: 11px;
+            color: #60a5fa;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
+
+<div class="card">
     <div class="header">
-      <h3 style="margin:0;">KHNA DANI AAYA THA</h3>
-      <span class="badge">NAVY BLUE</span>
+        <h1>Khna dani aaya tha</h1>
+        <div class="badge">OWNER • Khna dani aaya tha</div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn-start" onclick="startProcess()">▶ Start Process</button>
-      <button class="btn-stop" onclick="stopProcess()">■ Stop Process</button>
+    <div class="controls">
+        <button class="btn-start" onclick="startProcess()">▶️ Start Process</button>
+        <button class="btn-stop" onclick="stopProcess()">⏹️ Stop Process</button>
     </div>
 
     <div class="flow-box">
-      <strong>Quick Flow</strong><br>
-      1. Country code ke saath phone number daalein<br>
-      2. Pairing code lekar WhatsApp Linked Devices mein daalein<br>
-      3. Target JID aur message likhein<br>
-      4. Start Process dabayein
+        <h3>📱 Quick Flow — Khna dani aaya tha</h3>
+        1. Enter phone number with country code<br>
+        2. Get pairing code and link device<br>
+        3. Select target group and upload messages<br>
+        4. Start Loder!
     </div>
 
-    <label style="font-size:13px; color:#bfdbfe;">Phone Number (with country code):</label>
-    <input type="text" id="phone" placeholder="e.g., 919876543210" />
-    <button class="btn-connect" onclick="connectWA()">Connect WhatsApp</button>
+    <div class="status-box" id="statusMsg"></div>
 
-    <div id="status" class="status-box"></div>
+    <label>Phone Number (with country code):</label>
+    <input type="text" id="phone" placeholder="e.g., 919876543210">
+    <button class="btn-connect" onclick="connectWhatsApp()">Connect WhatsApp</button>
 
-    <hr style="border-color:rgba(59, 130, 246, 0.3); margin:18px 0;">
+    <label>Select Target Group:</label>
+    <select id="groupSelect">
+        <option value="">-- Pehle WhatsApp Connect Karein --</option>
+    </select>
+    <button class="btn-connect" style="padding: 8px; font-size: 12px;" onclick="loadGroups()">🔄 Refresh Groups</button>
 
-    <label style="font-size:13px; color:#bfdbfe;">Target Chat / Group JID:</label>
-    <input type="text" id="targetJid" placeholder="e.g., 919876543210@s.whatsapp.net" />
+    <label>Upload Messages (.txt file):</label>
+    <input type="file" id="msgFile" accept=".txt">
 
-    <label style="font-size:13px; color:#bfdbfe;">Message:</label>
-    <textarea id="message" rows="2" placeholder="Yahan message likhein..."></textarea>
+    <label>Delay (Seconds):</label>
+    <input type="number" id="delaySec" value="5" min="1">
 
-    <label style="font-size:13px; color:#bfdbfe;">Delay (Seconds) — 3 min = 180:</label>
-    <input type="number" id="delaySec" value="180" min="10" />
-  </div>
+    <div class="footer">
+        <span>Khna dani aaya tha</span>
+        <button class="btn-connect" style="margin-bottom:0;" onclick="alert('Admin Panel Locked')">🛡️ Admin Panel</button>
+    </div>
+</div>
 
-  <script>
-    const statusBox = document.getElementById('status');
-    function showStatus(text) {
-      statusBox.style.display = 'block';
-      statusBox.innerText = text;
+<script>
+    const statusMsg = document.getElementById('statusMsg');
+
+    async function connectWhatsApp() {
+        const phone = document.getElementById('phone').value;
+        if (!phone) return alert('Phone number daalein!');
+        statusMsg.innerText = 'Pairing code generate ho raha hai...';
+
+        const res = await fetch('/api/pair', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phoneNumber: phone })
+        });
+        const data = await res.json();
+        if (data.pairingCode) {
+            statusMsg.innerText = `Pairing Code: ${data.pairingCode} (WhatsApp Linked Devices mein daalein)`;
+        } else {
+            statusMsg.innerText = data.error || 'Error aaya hai';
+        }
     }
 
-    async function connectWA() {
-      const phone = document.getElementById('phone').value;
-      showStatus('Pairing code ban raha hai...');
-      const res = await fetch('/connect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone })
-      });
-      const data = await res.json();
-      if (data.success) {
-        showStatus('Pairing Code: ' + data.pairingCode);
-      } else {
-        showStatus('Error: ' + data.error);
-      }
+    async function loadGroups() {
+        statusMsg.innerText = 'Groups load ho rahe hain...';
+        const res = await fetch('/api/groups');
+        const data = await res.json();
+        const select = document.getElementById('groupSelect');
+        select.innerHTML = '';
+        if (data.groups) {
+            data.groups.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.id;
+                opt.innerText = g.subject;
+                select.appendChild(opt);
+            });
+            statusMsg.innerText = 'Groups loaded!';
+        } else {
+            statusMsg.innerText = data.error;
+        }
     }
 
     async function startProcess() {
-      const targetJid = document.getElementById('targetJid').value;
-      const message = document.getElementById('message').value;
-      const delaySec = document.getElementById('delaySec').value;
-      const res = await fetch('/start', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetJid, message, delaySec })
-      });
-      const data = await res.json();
-      showStatus(data.status || data.error);
+        const targetJid = document.getElementById('groupSelect').value;
+        const fileInput = document.getElementById('msgFile');
+        const delaySec = document.getElementById('delaySec').value;
+
+        if (!targetJid || !fileInput.files[0]) {
+            return alert('Target group select karein aur .txt file upload karein!');
+        }
+
+        const formData = new FormData();
+        formData.append('targetJid', targetJid);
+        formData.append('messageFile', fileInput.files[0]);
+        formData.append('delaySec', delaySec);
+
+        const res = await fetch('/api/start', { method: 'POST', body: formData });
+        const data = await res.json();
+        statusMsg.innerText = data.status || data.error;
     }
 
     async function stopProcess() {
-      const res = await fetch('/stop', { method: 'POST' });
-      const data = await res.json();
-      showStatus(data.status);
+        const res = await fetch('/api/stop', { method: 'POST' });
+        const data = await res.json();
+        statusMsg.innerText = data.status;
     }
-  </script>
+</script>
+
 </body>
 </html>

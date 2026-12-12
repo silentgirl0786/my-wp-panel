@@ -1,4 +1,12 @@
 {
+  "name": "kehna-dani-aaya-tha",
+  "version": "1.0.0",
+  "description": "my bot",
+  "license": "ISC",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.22",
     "express": "latest",

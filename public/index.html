@@ -11,7 +11,7 @@
             background-color: #040d21;
             background-image:
                 linear-gradient(rgba(4, 13, 33, 0.78), rgba(6, 20, 52, 0.86)),
-                url('/bg-dp.jpg');
+                url('/dp.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -169,6 +169,68 @@
             display: block;
             margin-bottom: 10px;
         }
+
+        /* Admin Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 8, 23, 0.85);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 999;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #09183a;
+            border: 1px solid #2563eb;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            padding: 22px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1e3a8a;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: #0f295c;
+            color: #dbeafe;
+            border: 1px solid #2563eb;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .admin-info {
+            background: #0a1b3f;
+            border: 1px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #bfdbfe;
+            line-height: 1.6;
+        }
     </style>
 </head>
 <body>
@@ -195,7 +257,7 @@
     <div class="status-box" id="statusMsg"></div>
 
     <label>Phone Number (with country code):</label>
-    <input type="text" id="phone" placeholder="e.g., 919876543210">
+    <input type="text" id="phone" placeholder="e.g., 919811223344">
     <button class="btn-connect" onclick="connectWhatsApp()">Connect WhatsApp</button>
 
     <label>Select Target Group:</label>
@@ -212,12 +274,64 @@
 
     <div class="footer">
         <span>Khna dani aaya tha</span>
-        <button class="btn-connect" style="margin-bottom:0;" onclick="alert('Admin Panel Locked')">🛡️ Admin Panel</button>
+        <button class="btn-connect" style="margin-bottom:0;" onclick="openAdminPanel()">🛡️ Admin Panel</button>
+    </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div class="modal-overlay" id="adminModal" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Contact admin</h2>
+            <button class="close-btn" onclick="closeAdminPanel()">✕</button>
+        </div>
+
+        <div class="admin-info">
+            <strong>Panel:</strong> Khna dani aaya tha<br>
+            <strong>Status:</strong> Navy Blue Server Online
+        </div>
+
+        <label>Your Name:</label>
+        <input type="text" id="adminSenderName" placeholder="Apna naam likhein">
+
+        <label>Message to Admin:</label>
+        <input type="text" id="adminMessageInput" placeholder="Admin ko message likhein...">
+
+        <button class="btn-start" style="width:100%;" onclick="sendAdminNote()">Send to Admin</button>
+        <div class="status-box" id="adminStatus" style="margin-top:12px; margin-bottom:0;"></div>
     </div>
 </div>
 
 <script>
     const statusMsg = document.getElementById('statusMsg');
+    const adminModal = document.getElementById('adminModal');
+    const adminStatus = document.getElementById('adminStatus');
+
+    function openAdminPanel() {
+        adminStatus.innerText = '';
+        adminModal.classList.add('active');
+    }
+
+    function closeAdminPanel() {
+        adminModal.classList.remove('active');
+    }
+
+    function closeOnBackdrop(event) {
+        if (event.target === adminModal) {
+            closeAdminPanel();
+        }
+    }
+
+    function sendAdminNote() {
+        const name = document.getElementById('adminSenderName').value.trim();
+        const msg = document.getElementById('adminMessageInput').value.trim();
+        if (!msg) {
+            adminStatus.innerText = 'Pehle message likhein!';
+            return;
+        }
+        adminStatus.innerText = `Note ready for admin (${name || 'User'}): "${msg}"`;
+        document.getElementById('adminMessageInput').value = '';
+    }
 
     async function connectWhatsApp() {
         const phone = document.getElementById('phone').value;

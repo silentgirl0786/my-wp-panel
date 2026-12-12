@@ -19,6 +19,33 @@ let sock = null;
 let isConnected = false;
 let loopTimer = null;
 
+function waitForSocketReady(socket) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Socket ready hone mein zyada waqt laga'));
+    }, 12000);
+
+    function onUpdate(update) {
+      if (update.qr || update.connection === 'connecting' || update.connection === 'open') {
+        cleanup();
+        resolve();
+      } else if (update.connection === 'close') {
+        const code = update.lastDisconnect?.error?.output?.statusCode;
+        cleanup();
+        reject(new Error(`Socket band ho gaya (code: ${code || 'unknown'})`));
+      }
+    }
+
+    function cleanup() {
+      clearTimeout(timer);
+      socket.ev.off('connection.update', onUpdate);
+    }
+
+    socket.ev.on('connection.update', onUpdate);
+  });
+}
+
 async function startSocket(phoneForPairing = null) {
   const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
   const { version } = await fetchLatestBaileysVersion();
@@ -55,7 +82,8 @@ async function startSocket(phoneForPairing = null) {
     if (cleanPhone.length < 10) {
       throw new Error('Sahi country code ke saath number daalein');
     }
-    await new Promise((r) => setTimeout(r, 3500));
+    await waitForSocketReady(sock);
+    await new Promise((r) => setTimeout(r, 1500));
     const code = await sock.requestPairingCode(cleanPhone);
     return code;
   }
@@ -76,7 +104,7 @@ app.post('/connect', async (req, res) => {
     res.json({ success: true, pairingCode });
   } catch (err) {
     console.error('Pairing error:', err);
-    res.json({ success: false, error: err?.message || 'Bad Request' });
+    res.json({ success: false, error: err?.message || 'Pairing failed' });
   }
 });
 
